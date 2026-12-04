@@ -2,7 +2,8 @@
 
 void (async function start() {
   const tableSelector = '.table-wide-container > table.js-ads-table';
-  const accountPath = /^\/account\/?$/;
+  const accountSectionPath = /^\/account(?:\/|$)/;
+  const adsListEntryPath = /^\/account(?:\/ad\/\d+\/edit_budget)?\/?$/;
   const adPath = /^\/account\/ad\/(\d+)\/?$/;
   const defaultTitleWidth = 500;
   const maximumWidth = 4096;
@@ -322,10 +323,12 @@ void (async function start() {
 
   function reconcile() {
     pageFrame = undefined;
-    const table = accountPath.test(location.pathname) ? document.querySelector(tableSelector) : null;
+    const { pathname } = location;
+    const table = accountSectionPath.test(pathname) ? document.querySelector(tableSelector) : null;
+    // Telegram can change the URL for a dialog while the same ads list stays mounted.
     if (table === activeTable?.table) return;
     activeTable?.disconnect();
-    activeTable = table?.tHead?.rows.length ? new AdsTable(table) : undefined;
+    activeTable = adsListEntryPath.test(pathname) && table?.tHead?.rows.length ? new AdsTable(table) : undefined;
   }
 
   function scheduleReconcile() {
