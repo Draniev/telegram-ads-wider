@@ -1,0 +1,63 @@
+.table-wide-container[data-taw-viewport] {
+  box-sizing: border-box;
+  width: auto;
+  max-width: none;
+  margin-inline: 20px;
+  padding-inline: 0;
+  overflow: visible;
+}
+
+.table-wide-container[data-taw-viewport][data-taw-overflow] {
+  overflow-x: auto;
+}
+
+.js-ads-table[data-taw-table] {
+  table-layout: fixed;
+  width: var(--taw-table-width);
+  min-width: 0;
+  max-width: none;
+  margin-inline: 0;
+}
+
+.js-ads-table[data-taw-table] > thead > tr > th[data-taw-column] {
+  box-sizing: border-box;
+  width: var(--taw-column-width) !important;
+  min-width: 0;
+  max-width: none;
+}
+
+.js-ads-table[data-taw-table] > tbody > tr > td {
+  max-width: none;
+}
+
+.js-ads-table[data-taw-fill] > thead > tr::after,
+.js-ads-table[data-taw-fill] > tbody > tr:has(> td[data-taw-id])::after {
+  display: table-cell;
+  content: '';
+}
+
+.js-ads-table[data-taw-fill] > thead > tr::after {
+  width: var(--taw-fill-width);
+}
+
+[data-taw-viewport][data-taw-overflow] > .js-ads-table[data-taw-table] > thead > tr > th {
+  top: var(--taw-sticky-top, 0px);
+}
+
+.js-ads-table[data-taw-dragging] {
+  user-select: none;
+}
+
+.js-ads-table [data-taw-resizer] {
+  position: absolute;
+  z-index: 2;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: 10px;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.js-ads-table [data-taw-resizer]:is(:hover, :focus-visible, [data-taw-active]) {
+  border-inline-end: 2px solid currentColor;
+}
