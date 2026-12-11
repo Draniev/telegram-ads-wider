@@ -4,7 +4,11 @@ Telegram Ads Wider — расширение Chrome для работы со сп
 
 ![Таблица Telegram Ads до и после установки расширения](store-media/01-before-after-diagonal.png)
 
-## Установка вручную
+## Установка
+
+[Установить из Chrome Web Store](https://chromewebstore.google.com/detail/telegram-ads-wider/poehcglpiidklbkenaaaanclhkcddidf)
+
+### Установка вручную
 
 1. Скачайте проект на GitHub через **Code → Download ZIP** и распакуйте архив.
 2. Откройте в Chrome страницу `chrome://extensions` и включите **Режим разработчика**.
